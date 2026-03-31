@@ -1,0 +1,50 @@
+project:
+  name: "{{ project_name }}"
+  slug: "{{ project_slug }}"
+  author: "{{ author_name }}"
+
+runtime:
+  python_version: "{{ python_version }}"
+  use_gpu: {{ use_gpu | lower }}
+  random_seed: 42
+
+paths:
+  data_raw: "data/raw"
+  data_processed: "data/processed"
+  data_external: "data/external"
+  notebooks: "notebooks"
+  models: "models"
+  reports_figures: "reports/figures"
+{% if use_artifacts %}
+  artifacts: "artifacts"
+{% endif %}
+{% if use_pipelines %}
+  pipelines: "pipelines"
+{% endif %}
+{% if use_src %}
+  src_package: "src/{{ project_slug }}"
+{% endif %}
+
+data:
+  target_column: "target"
+  id_column: "id"
+  test_size: 0.2
+
+training:
+  model_name: "baseline"
+  cv_folds: 5
+  metric: "roc_auc"
+
+inference:
+  batch_size: 1024
+  output_path: "models/predictions.csv"
+
+{% if use_mlflow %}
+tracking:
+  use_mlflow: true
+  experiment_name: "{{ project_slug }}"
+  tracking_uri: "file:./mlruns"
+{% else %}
+tracking:
+  use_mlflow: false
+{% endif %}

@@ -1,0 +1,74 @@
+_min_copier_version: "9.0.0"
+_templates_suffix: ".jinja"
+_tasks:
+  - "python -c \"from pathlib import Path; import shutil; root = Path('.'); remove_map = {'src': not {{ use_src }}, 'pipelines': not {{ use_pipelines }}, 'deployment': not {{ use_deployment }}, 'references': not {{ use_references }}, 'sql': not {{ use_sql }}, 'artifacts': not {{ use_artifacts }}}; [shutil.rmtree(root / name, ignore_errors=True) for name, remove in remove_map.items() if remove]; (not {{ use_pipelines }}) or {{ create_pipeline_subfolders }} or [shutil.rmtree(root / 'pipelines' / subdir, ignore_errors=True) for subdir in ('training', 'inference', 'evaluation')]\""
+
+project_name:
+  type: str
+  help: Nombre legible del proyecto.
+  default: "ML Project"
+
+project_slug:
+  type: str
+  help: Identificador corto para carpetas y modulos Python.
+  default: "{{ project_name | lower | replace(' ', '_') | replace('-', '_') }}"
+
+author_name:
+  type: str
+  help: Nombre del autor o del equipo responsable.
+  default: "Your Name"
+
+python_version:
+  type: str
+  help: Version principal de Python para el proyecto.
+  choices:
+    - "3.10"
+    - "3.11"
+    - "3.12"
+  default: "3.11"
+
+use_mlflow:
+  type: bool
+  help: Incluir configuracion base para seguimiento con MLflow.
+  default: true
+
+use_gpu:
+  type: bool
+  help: Preparar el proyecto para entrenamiento o inferencia con GPU.
+  default: false
+
+use_src:
+  type: bool
+  help: Crear carpeta src/ con un paquete Python minimo.
+  default: true
+
+use_pipelines:
+  type: bool
+  help: Crear carpeta pipelines/ para flujos reproducibles.
+  default: true
+
+create_pipeline_subfolders:
+  type: bool
+  help: Crear subcarpetas de training, inference y evaluation dentro de pipelines/.
+  default: true
+  when: "{{ use_pipelines }}"
+
+use_deployment:
+  type: bool
+  help: Crear carpeta deployment/ para despliegues batch o API.
+  default: false
+
+use_references:
+  type: bool
+  help: Crear carpeta references/ para documentacion, papers y notas.
+  default: true
+
+use_sql:
+  type: bool
+  help: Crear carpeta sql/ para consultas y transformaciones.
+  default: false
+
+use_artifacts:
+  type: bool
+  help: Crear carpeta artifacts/ para salidas versionables o temporales del pipeline.
+  default: true

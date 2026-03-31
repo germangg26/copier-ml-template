@@ -1,0 +1,87 @@
+# {{ project_name }}
+
+Proyecto de Machine Learning generado con Copier.
+
+## Autor
+
+- {{ author_name }}
+
+## Resumen
+
+- Slug del proyecto: `{{ project_slug }}`
+- Python objetivo: `{{ python_version }}`
+- MLflow: `{% if use_mlflow %}activado{% else %}desactivado{% endif %}`
+- GPU: `{% if use_gpu %}activada{% else %}desactivada{% endif %}`
+
+## Estructura
+
+```text
+.
+|-- configs/
+|   `-- config.yaml
+|-- data/
+|   |-- external/
+|   |-- processed/
+|   `-- raw/
+|-- models/
+|-- notebooks/
+|-- reports/
+|   `-- figures/
+{% if use_src -%}
+|-- src/
+|   `-- {{ project_slug }}/
+{% endif -%}
+{% if use_pipelines -%}
+|-- pipelines/
+{% if create_pipeline_subfolders -%}
+|   |-- evaluation/
+|   |-- inference/
+|   `-- training/
+{% endif -%}
+{% endif -%}
+{% if use_deployment -%}
+|-- deployment/
+|   |-- api/
+|   `-- batch/
+{% endif -%}
+{% if use_references -%}
+|-- references/
+|   `-- papers/
+{% endif -%}
+{% if use_sql -%}
+|-- sql/
+|   |-- models/
+|   `-- queries/
+{% endif -%}
+{% if use_artifacts -%}
+|-- artifacts/
+|   |-- checkpoints/
+|   `-- exports/
+{% endif -%}
+|-- .gitignore
+|-- README.md
+`-- copier answers tracked by Copier
+```
+
+## Primeros pasos
+
+En PowerShell:
+
+```powershell
+# Revisa la estructura generada y crea tu entorno con el gestor que prefieras.
+```
+
+## Notas del proyecto
+
+{% if use_mlflow -%}
+- El archivo `configs/config.yaml` incluye un bloque base para MLflow.
+{% else -%}
+- El proyecto no habilita MLflow por defecto.
+{% endif -%}
+{% if use_gpu -%}
+- El proyecto deja preparada la configuracion para trabajo con GPU. Ajusta librerias y drivers segun tu stack.
+{% else -%}
+- El proyecto esta orientado a CPU por defecto.
+{% endif -%}
+- El template genera solo la estructura del proyecto. La gestion del entorno y de dependencias queda fuera del template.
+- La estructura esta pensada para evolucionar sin exigir empaquetar el proyecto como libreria Python formal.
